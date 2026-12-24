@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "business-data-enrichment"
 version = "0.1.0"
@@ -15,6 +19,10 @@ dependencies = [
 llm = ["litellm>=1.40"]
 scrape = ["beautifulsoup4>=4.12", "trafilatura>=1.12"]
 dev = ["pytest>=8.2", "pytest-asyncio>=0.23", "respx>=0.21"]
+
+[tool.setuptools.packages.find]
+include = ["enrichment*"]
+namespaces = false
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
